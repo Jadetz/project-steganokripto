@@ -4,39 +4,49 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Decode | Steganokripto</title>
+    <style>
+      body {
+        background-color: #f3f4f6;
+      }
+    </style>
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body class="bg-gray-100 min-h-screen flex flex-col">
     <!-- Navbar start -->
-    <nav class="px-6 py-4 bg-white border-b border-black">
+    <nav class="px-4 md:px-6 py-4 bg-white border-b border-black">
       <div class="mx-auto flex items-center justify-between">
         <!-- logo start -->
-        <a href="/index.html" class="flex items-center gap-3">
-          <!-- logo -->
+        <a href="/index.html" class="flex items-center gap-2 md:gap-3">
           <img src="/src/asset/logo.svg" alt="" class="w-6 h-6" />
-          <!-- title -->
-          <h1 class="text-2xl font-bold text-gray-800">
+          <h1 class="text-lg md:text-2xl font-bold text-gray-800">
             Stegano<span class="text-indigo-600">kripto</span>
           </h1>
         </a>
         <!-- logo end -->
         <!-- link start -->
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-1 md:gap-2">
           <a
             href="/encode.html"
-            class="text-gray-800 text-xl font-bold px-4 py-2 rounded-md hover:bg-indigo-700 hover:text-white transition-colors"
+            class="text-gray-800 text-sm md:text-xl font-bold px-2 md:px-4 py-2 rounded-md hover:bg-indigo-700 hover:text-white transition-colors"
             >Encode</a
           >
           <a
-            href="#"
-            class="text-gray-800 text-xl font-bold px-4 py-2 rounded-md hover:bg-indigo-700 hover:text-white transition-colors"
+            href="/decode.html"
+            class="text-gray-800 text-sm md:text-xl font-bold px-2 md:px-4 py-2 rounded-md hover:bg-indigo-700 hover:text-white transition-colors"
             >Decode</a
           >
           <a
             href="/credits.html"
-            class="flex items-center gap-1.5 px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 transition-colors"
+            class="flex items-center gap-1 md:gap-1.5 px-2 md:px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 transition-colors"
           >
-            <img src="/src/asset/credits-logo.svg" alt="" class="w-8 h-8" />
-            <p class="text-white text-xl font-bold">Credits</p>
+            <img
+              src="/src/asset/credits-logo.svg"
+              alt=""
+              class="w-6 h-6 md:w-8 md:h-8"
+            />
+            <p class="text-white text-sm md:text-xl font-bold hidden sm:inline">
+              Credits
+            </p>
           </a>
         </div>
         <!-- link end -->
@@ -100,6 +110,7 @@
       </div>
     </footer>
     <!-- Footer end -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script type="module" src="/src/asset/js/decode.js"></script>
   </body>
 </html>

@@ -4,50 +4,49 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SteganoKripto</title>
+    <style>body { background-color: #f9fafb; }</style>
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body class="bg-gray-50 text-white min-h-screen">
     <!-- Navbar start -->
-    <nav class="px-6 py-4 bg-white border-b border-black">
+    <nav class="px-4 md:px-6 py-4 bg-white border-b border-black">
       <div class="mx-auto flex items-center justify-between">
         <!-- logo start -->
-        <a href="/index.html" class="flex items-center gap-3">
-          <!-- logo -->
+        <a href="/index.html" class="flex items-center gap-2 md:gap-3">
           <img src="/src/asset/logo.svg" alt="" class="w-6 h-6" />
-          <!-- title -->
-          <h1 class="text-2xl font-bold text-gray-800">
+          <h1 class="text-lg md:text-2xl font-bold text-gray-800">
             Stegano<span class="text-indigo-600">kripto</span>
           </h1>
         </a>
         <!-- logo end -->
         <!-- link start -->
-            <a
-            href="/credits.html"
-            class="flex items-center gap-1.5 px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 transition-colors"
-          >
-            <img src="/src/asset/credits-logo.svg" alt="" class="w-8 h-8" />
-            <p class="text-white text-xl font-bold">Credits</p>
-          </a>
-        </div>
+        <a
+          href="/credits.html"
+          class="flex items-center gap-1.5 px-3 md:px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 transition-colors"
+        >
+          <img src="/src/asset/credits-logo.svg" alt="" class="w-6 h-6 md:w-8 md:h-8" />
+          <p class="text-white text-sm md:text-xl font-bold">Credits</p>
+        </a>
         <!-- link end -->
       </div>
     </nav>
     <!-- Navbar end -->
     <!-- main start -->
     <main
-      class="max-w-5xl mx-auto px-6 py-20 flex flex-col items-center text-center"
+      class="max-w-5xl mx-auto px-4 md:px-6 py-12 md:py-20 flex flex-col items-center text-center"
     >
-      <h2 class="text-5xl font-extrabold text-gray-800 leading-tight uppercase mb-4">
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-800 leading-tight uppercase mb-4">
         Sembunyikan Pesanmu
         <span class="text-indigo-800">Amankan Rahasiamu.</span>
       </h2>
-      <p class="text-gray-800 text-xl max-w-2xl mb-8 font-bold">
+      <p class="text-gray-800 text-base md:text-xl max-w-2xl mb-8 font-bold">
         <span class="text-indigo-800">Steganokripto</span> adalah project yang
         menggabungkan enkripsi AES-256 + RSA-2048 dengan teknik
         <span class="text-indigo-800">Steganografi LSB -</span> pesanmu
         tersembunyi di dalam gambar, tak terlihat oleh mata, tapi tetap aman
         dengan enkripsi kuat. Sembunyikan rahasiamu dengan mudah dan aman!
       </p>
-      <div class="flex gap-4">
+      <div class="flex flex-wrap gap-4 justify-center">
         <a
           href="/encode.html"
           class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg transition-colors"
@@ -64,9 +63,9 @@
     </main>
     <!-- main end -->
      <!-- section start -->
-       <section class="py-16 bg-white">
-        <div class="max-w-5xl mx-auto px-6 text-center">
-          <h3 class="text-3xl font-bold text-gray-800 mb-2">
+       <section class="py-12 md:py-16 bg-white">
+        <div class="max-w-5xl mx-auto px-4 md:px-6 text-center">
+          <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">
               Cara Kerja Stegano<span class="text-indigo-600">kripto</span>
             </h3>
           <p class="text-gray-500 mb-10 text-xl">3 langkah mudah untuk menyembunyikan pesanmu</p>
@@ -147,11 +146,11 @@
           </div>
          </section>
          <!-- section end -->
-           <!-- CTA Bottom start -->  <section class="bg-indigo-600 py-16">
-    <div class="max-w-5xl mx-auto px-6 text-center">      <h3 class="text-3xl font-bold text-white mb-3">Ayo sembunyikan pesanmu!</h3>
-      <p class="text-indigo-200 mb-8 text-lg">Gratis, aman, dan langsung bisa
-  dipakai.</p>
-      <div class="flex gap-4 justify-center">
+           <!-- CTA Bottom start -->  <section class="bg-indigo-600 py-12 md:py-16">
+    <div class="max-w-5xl mx-auto px-4 md:px-6 text-center">
+      <h3 class="text-2xl md:text-3xl font-bold text-white mb-3">Ayo sembunyikan pesanmu!</h3>
+      <p class="text-indigo-200 mb-8 text-base md:text-lg">Gratis, aman, dan langsung bisa dipakai.</p>
+      <div class="flex flex-wrap gap-4 justify-center">
         <a href="/encode.html" class="px-6 py-3 bg-white text-indigo-600
   font-bold rounded-lg hover:bg-indigo-50 transition-colors">
           Mulai Encode

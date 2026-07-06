@@ -3,40 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Decode | Steganokripto</title>
+    <title>Credits | Steganokripto</title>
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body class="bg-gray-100 min-h-screen">
     <!-- Navbar start -->
-    <nav class="px-6 py-4 bg-white border-b border-black">
+    <nav class="px-4 md:px-6 py-4 bg-white border-b border-black">
       <div class="mx-auto flex items-center justify-between">
         <!-- logo start -->
-        <a href="/index.html" class="flex items-center gap-3">
-          <!-- logo -->
+        <a href="/index.html" class="flex items-center gap-2 md:gap-3">
           <img src="/src/asset/logo.svg" alt="" class="w-6 h-6" />
-          <!-- title -->
-          <h1 class="text-2xl font-bold text-gray-800">
+          <h1 class="text-lg md:text-2xl font-bold text-gray-800">
             Stegano<span class="text-indigo-600">kripto</span>
           </h1>
         </a>
         <!-- logo end -->
         <!-- link start -->
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-1 md:gap-2">
           <a
             href="/encode.html"
-            class="text-gray-800 text-xl font-bold px-4 py-2 rounded-md hover:bg-indigo-700 hover:text-white transition-colors"
+            class="text-gray-800 text-sm md:text-xl font-bold px-2 md:px-4 py-2 rounded-md hover:bg-indigo-700 hover:text-white transition-colors"
             >Encode</a
           >
           <a
             href="/decode.html"
-            class="text-gray-800 text-xl font-bold px-4 py-2 rounded-md hover:bg-indigo-700 hover:text-white transition-colors"
+            class="text-gray-800 text-sm md:text-xl font-bold px-2 md:px-4 py-2 rounded-md hover:bg-indigo-700 hover:text-white transition-colors"
             >Decode</a
           >
           <a
             href="/credits.html"
-            class="flex items-center gap-1.5 px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 transition-colors"
+            class="flex items-center gap-1 md:gap-1.5 px-2 md:px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 transition-colors"
           >
-            <img src="/src/asset/credits-logo.svg" alt="" class="w-8 h-8" />
-            <p class="text-white text-xl font-bold">Credits</p>
+            <img
+              src="/src/asset/credits-logo.svg"
+              alt=""
+              class="w-6 h-6 md:w-8 md:h-8"
+            />
+            <p class="text-white text-sm md:text-xl font-bold hidden sm:inline">
+              Credits
+            </p>
           </a>
         </div>
         <!-- link end -->
@@ -44,67 +49,107 @@
     </nav>
     <!-- Navbar end -->
     <!-- main start -->
-    <main class="max-w-4xl px-6 py-10 mx-auto mt-8">
-      <h2 class="text-3xl font-bold text-gray-800 text-center mb-8">
+    <main class="max-w-4xl px-4 md:px-6 py-10 mx-auto mt-8">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-800 text-center mb-8">
         Developer Stegano<span class="text-indigo-600">kripto</span>
       </h2>
-      <div class="flex flex-wrap justify-center gap-6">
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center"
+      >
         <!-- card-1 -->
         <div
-          class="bg-white border-4 rounded-md shadow-lg py-10 px-8 flex flex-col items-center text-center"
+          class="w-full max-w-xs bg-white border-4 rounded-md shadow-lg py-8 px-6 flex flex-col items-center text-center"
         >
-          <div class="rounded-md p-8 bg-white flex items-center justify-center">
-            <img src="/src/asset/logo-github.svg" alt="" class="w-10 h-10" />
+          <div class="rounded-md p-4 bg-white flex items-center justify-center">
+            <img
+              src="/src/asset/jadetz.png"
+              alt=""
+              class="object-cover w-40 h-40 md:w-48 md:h-48 rounded-full border-4"
+            />
           </div>
-          <h2 class="text-2xl font-bold text-gray-800">
+          <h2 class="text-lg md:text-2xl font-bold text-gray-800">
             Muhammad Jadetz Mulyono
           </h2>
-          <h2 class="text-gray-800 font-bold mb-2">17230434</h2>
-          <p class="text-gray-600 text-xl">Lead Developer</p>
+          <h2 class="text-gray-800 font-bold mb-2 text-base md:text-xl">
+            17230434
+          </h2>
+          <p class="text-gray-600 text-base md:text-xl">Lead Developer</p>
         </div>
         <!-- card-2 -->
         <div
-          class="bg-white border-4 rounded-md shadow-lg py-10 px-8 flex flex-col items-center text-center"
+          class="w-full max-w-xs bg-white border-4 rounded-md shadow-lg py-8 px-6 flex flex-col items-center text-center"
         >
-          <div class="rounded-md p-8 bg-white flex items-center justify-center">
-            <img src="/src/asset/logo-github.svg" alt="" class="w-10 h-10" />
+          <div class="rounded-md p-4 bg-white flex items-center justify-center">
+            <img
+              src="/src/asset/maulana2.jpg"
+              alt=""
+              class="object-cover w-40 h-40 md:w-48 md:h-48 rounded-full border-4"
+            />
           </div>
-          <h2 class="text-2xl font-bold text-gray-800">Muhammad Maulana</h2>
-          <h2 class="text-gray-800 font-bold mb-2">17230696</h2>
-          <p class="text-gray-600 text-xl">Co-Lead</p>
+          <h2 class="text-lg md:text-2xl font-bold text-gray-800">
+            Muhammad Maulana
+          </h2>
+          <h2 class="text-gray-800 font-bold mb-2 text-base md:text-xl">
+            17230696
+          </h2>
+          <p class="text-gray-600 text-base md:text-xl">Co-Lead</p>
         </div>
         <!-- card-3 -->
         <div
-          class="bg-white border-4 rounded-md shadow-lg py-10 px-8 flex flex-col items-center text-center"
+          class="w-full max-w-xs bg-white border-4 rounded-md shadow-lg py-8 px-6 flex flex-col items-center text-center"
         >
-          <div class="rounded-md p-8 bg-white flex items-center justify-center">
-            <img src="/src/asset/logo-github.svg" alt="" class="w-10 h-10" />
+          <div class="rounded-md p-4 bg-white flex items-center justify-center">
+            <img
+              src="/src/asset/foto khalisa.jpeg"
+              alt=""
+              class="object-cover w-40 h-40 md:w-48 md:h-48 rounded-full border-4"
+            />
           </div>
-          <h2 class="text-2xl font-bold text-gray-800">Khalisa Salsabila</h2>
-          <h2 class="text-gray-800 font-bold mb-2">17230409</h2>
-          <p class="text-gray-600 text-xl">Author 1</p>
+          <h2 class="text-lg md:text-2xl font-bold text-gray-800">
+            Khalisa Salsabila
+          </h2>
+          <h2 class="text-gray-800 font-bold mb-2 text-base md:text-xl">
+            17230409
+          </h2>
+          <p class="text-gray-600 text-base md:text-xl">Author 1</p>
         </div>
         <!-- card-4 -->
         <div
-          class="bg-white border-4 rounded-md shadow-lg py-10 px-8 flex flex-col items-center text-center"
+          class="w-full max-w-xs bg-white border-4 rounded-md shadow-lg py-8 px-6 flex flex-col items-center text-center"
         >
-          <div class="rounded-md p-8 bg-white flex items-center justify-center">
-            <img src="/src/asset/logo-github.svg" alt="" class="w-10 h-10" />
+          <div class="rounded-md p-4 bg-white flex items-center justify-center">
+            <img
+              src="/src/asset/khalik.jpeg"
+              alt=""
+              class="object-cover w-40 h-40 md:w-48 md:h-48 rounded-full border-4"
+            />
           </div>
-          <h2 class="text-2xl font-bold text-gray-800">Khalik Waluya</h2>
-          <h2 class="text-gray-800 font-bold mb-2">17230601</h2>
-          <p class="text-gray-600 text-xl">Author 2</p>
+          <h2 class="text-lg md:text-2xl font-bold text-gray-800">
+            Khalik Waluya
+          </h2>
+          <h2 class="text-gray-800 font-bold mb-2 text-base md:text-xl">
+            17230601
+          </h2>
+          <p class="text-gray-600 text-base md:text-xl">Author 2</p>
         </div>
         <!-- card-5 -->
         <div
-          class="bg-white border-4 rounded-md shadow-lg py-10 px-8 flex flex-col items-center text-center"
+          class="w-full max-w-xs bg-white border-4 rounded-md shadow-lg py-8 px-6 flex flex-col items-center text-center"
         >
-          <div class="rounded-md p-8 bg-white flex items-center justify-center">
-            <img src="/src/asset/logo-github.svg" alt="" class="w-10 h-10" />
+          <div class="rounded-md p-4 bg-white flex items-center justify-center">
+            <img
+              src="/src/asset/haikal.jpeg"
+              alt=""
+              class="object-cover w-40 h-40 md:w-48 md:h-48 rounded-full border-4"
+            />
           </div>
-          <h2 class="text-2xl font-bold text-gray-800">Haikal Nugroho</h2>
-          <h2 class="text-gray-800 font-bold mb-2">17231062</h2>
-          <p class="text-gray-600 text-xl">Support</p>
+          <h2 class="text-lg md:text-2xl font-bold text-gray-800">
+            Haikal Nugroho
+          </h2>
+          <h2 class="text-gray-800 font-bold mb-2 text-base md:text-xl">
+            17231062
+          </h2>
+          <p class="text-gray-600 text-base md:text-xl">Support</p>
         </div>
       </div>
     </main>
