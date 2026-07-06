@@ -6,6 +6,7 @@
 
 # os: untuk generate byte acak dan operasi path file
 import os
+import base64
 
 # RSA: algoritma kriptografi asimetris (public/private key)
 from Crypto.PublicKey import RSA
@@ -27,7 +28,23 @@ def generate_rsa_keys():
     # Buat folder keys/ kalau belum ada (exist_ok=True agar tidak error jika sudah ada)
     os.makedirs(KEYS_DIR, exist_ok=True)
 
-    # Generate sepasang kunci RSA 2048-bit
+    # Kalau key sudah ada, skip — jangan overwrite key yang sudah dipakai encode
+    if os.path.exists(PRIVATE_KEY_PATH) and os.path.exists(PUBLIC_KEY_PATH):
+        return
+
+    # Prioritas: kalau key disuplai lewat env var (base64), tulis itu ke disk.
+    # Ini yang bikin key TETAP SAMA walau container di-restart/redeploy —
+    # tidak butuh persistent volume di hosting manapun.
+    private_b64 = os.environ.get("RSA_PRIVATE_KEY_B64")
+    public_b64 = os.environ.get("RSA_PUBLIC_KEY_B64")
+    if private_b64 and public_b64:
+        with open(PRIVATE_KEY_PATH, "wb") as f:
+            f.write(base64.b64decode(private_b64))
+        with open(PUBLIC_KEY_PATH, "wb") as f:
+            f.write(base64.b64decode(public_b64))
+        return
+
+    # Fallback (dev lokal): generate sepasang kunci RSA 2048-bit baru
     key = RSA.generate(2048)
 
     # Simpan private key — dipakai untuk DEKRIPSI

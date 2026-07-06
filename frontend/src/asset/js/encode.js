@@ -1,4 +1,4 @@
-import "../../style.css";
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:5001";
 
 const imageInput = document.getElementById("carrier-image");
 const messageInput = document.getElementById("secret-message");
@@ -9,14 +9,22 @@ btnEncode.addEventListener("click", async () => {
   const image = imageInput.files[0];
   const message = messageInput.value.trim();
 
-  if (!image)
-    return alert(
-      "Tolong pilih gambar sebagai carrier untuk menyembunyikan pesan rahasia.",
-    );
-  if (!message)
-    return alert(
-      "Tolong masukkan pesan rahasia yang ingin disembunyikan dalam gambar.",
-    );
+  if (!image) {
+    Swal.fire({
+      icon: "warning",
+      title: "Gambar belum dipilih",
+      text: "Tolong pilih gambar sebagai PNG/BMP sebagai carrier",
+    });
+    return;
+  }
+  if (!message) {
+    Swal.fire({
+      icon: "warning",
+      title: "Pesan kosong",
+      text: "Tolong masukkan pesan rahasia kamu",
+    });
+    return;
+  }
 
   const formData = new FormData();
   formData.append("image", image);
@@ -26,7 +34,7 @@ btnEncode.addEventListener("click", async () => {
   btnEncode.textContent = "Menyembunyikan...";
 
   try {
-    const res = await fetch("http://127.0.0.1:5001/api/encode", {
+    const res = await fetch(`${API_URL}/api/encode`, {
       method: "POST",
       body: formData,
     });

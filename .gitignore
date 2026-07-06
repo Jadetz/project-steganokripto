@@ -12,6 +12,16 @@ dist
 dist-ssr
 *.local
 
+# RSA keys — jangan pernah di-commit ke repo
+backend/keys/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Claude Code local config
+.claude/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

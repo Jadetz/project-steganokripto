@@ -1,4 +1,4 @@
-import "../../style.css";
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:5001";
 
 const imageInput = document.getElementById("carrier-image");
 const btnDecode = document.getElementById("btn-decode");
@@ -7,10 +7,14 @@ const result = document.getElementById("translated-text");
 btnDecode.addEventListener("click", async () => {
   const image = imageInput.files[0];
 
-  if (!image)
-    return alert(
-      "Tolong pilih gambar sebagai carrier untuk menyembunyikan pesan rahasia ",
-    );
+  if (!image) {
+    Swal.fire({
+      icon: "warning",
+      title: "Gambar belum dipilih",
+      text: "Tolong pilih gambar sebagai PNG/BMP untuk didekripsi",
+    });
+    return;
+  }
 
   const formData = new FormData();
   formData.append("image", image);
@@ -18,7 +22,7 @@ btnDecode.addEventListener("click", async () => {
   btnDecode.textContent = "Mengekstrak";
 
   try {
-    const res = await fetch("http://127.0.0.1:5001/api/decode", {
+    const res = await fetch(`${API_URL}/api/decode`, {
       method: "POST",
       body: formData,
     });

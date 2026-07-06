@@ -1,3 +1,4 @@
+import os  # baca environment variable untuk konfigurasi production
 from flask import Flask, request, jsonify, send_file  # komponen utama Flask
 from flask_cors import CORS  # izinkan request dari frontend (beda origin)
 import io  # untuk kirim file sebagai bytes tanpa simpan ke disk
@@ -6,11 +7,25 @@ import io  # untuk kirim file sebagai bytes tanpa simpan ke disk
 from crypto import encrypt_message, decrypt_message, generate_rsa_keys
 from steganography import embed, extract
 
+# ALLOWED_ORIGIN diisi lewat env var di production (contoh: https://stegano.app)
+# default localhost supaya dev experience tidak berubah
+ALLOWED_ORIGIN = os.environ.get("ALLOWED_ORIGIN", "http://localhost:5173")
+DEBUG = os.environ.get("FLASK_DEBUG", "true").lower() == "true"
+
 app = Flask(__name__)
-CORS(app)  # aktifkan CORS agar frontend bisa akses API ini
+CORS(app, origins=[ALLOWED_ORIGIN])  # batasi CORS hanya ke origin frontend
+
+# batasi ukuran upload (10 MB) supaya endpoint encode/decode tidak jadi vektor DoS
+app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
 # generate RSA key saat pertama kali app dijalankan (jika belum ada)
 generate_rsa_keys()
+
+ALLOWED_EXTENSIONS = {"png", "bmp"}
+
+
+def is_allowed_image(filename):
+    return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
 
 
 @app.route("/api/encode", methods=["POST"])
@@ -22,6 +37,9 @@ def encode():
     # validasi: pastikan keduanya ada
     if not image_file or not message:
         return jsonify({"error": "Gambar dan pesan wajib diisi"}), 400
+
+    if not is_allowed_image(image_file.filename):
+        return jsonify({"error": "Format gambar harus PNG atau BMP"}), 400
 
     # baca gambar sebagai bytes
     image_bytes = image_file.read()
@@ -64,6 +82,9 @@ def decode():
     if not image_file:
         return jsonify({"error": "Gambar wajib diupload"}), 400
 
+    if not is_allowed_image(image_file.filename):
+        return jsonify({"error": "Format gambar harus PNG atau BMP"}), 400
+
     image_bytes = image_file.read()
 
     # ekstrak payload dari stego-image
@@ -79,11 +100,21 @@ def decode():
     ciphertext = payload[2 + enc_key_len + 16:]
 
     # dekripsi pesan menggunakan komponen yang sudah diparsing
-    plaintext = decrypt_message(ciphertext, enc_key, iv)
+    # kalau server sempat restart TANPA RSA_PRIVATE_KEY_B64 di-set, key baru
+    # tidak akan cocok dengan enc_key lama → RSA/unpad gagal di sini.
+    try:
+        plaintext = decrypt_message(ciphertext, enc_key, iv)
+    except (ValueError, IndexError):
+        return jsonify({
+            "error": "Gagal mendekripsi. Kunci server sudah berubah (expired) "
+                     "atau gambar ini bukan stego-image yang valid."
+        }), 400
 
     # kirim pesan yang sudah didekripsi ke frontend
     return jsonify({"message": plaintext})
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5001)
+    port = int(os.environ.get("PORT", 5001))
+    app.run(host="0.0.0.0", port=port, debug=DEBUG)
+
